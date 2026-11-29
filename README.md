@@ -1,6 +1,6 @@
 # FoodRescue Web
 
-Trang giới thiệu: [FoodRescue](https://foodrescue.calmopossum32.chatgpt.site/). Liên kết tới mục Android: [Ứng dụng FoodRescue](https://foodrescue.calmopossum32.chatgpt.site/#tai-ung-dung).
+Trang giới thiệu: [FoodRescue](https://baon5824.github.io/foodrescue/). Liên kết tới mục Android: [Ứng dụng FoodRescue](https://baon5824.github.io/foodrescue/#tai-ung-dung).
 
 Khi chuyển sang tên miền riêng, cập nhật các URL tuyệt đối trong `dist/index.html` (canonical, og:url, og:image) và hai liên kết trên.
 
@@ -17,6 +17,8 @@ npm run dev
 Mở `http://127.0.0.1:4173`. Mã nguồn tĩnh nằm trong `dist/`. Chạy `npm run check` để kiểm tra tài nguyên, anchor, hộp thoại, metadata APK và cú pháp JavaScript.
 
 ## Deploy từ GitHub
+
+GitHub Pages xuất bản từ thư mục gốc của nhánh `main` trong [repo triển khai công khai](https://github.com/Baon5824/foodrescue). Sau khi chạy `npm run check`, đồng bộ các tệp website dùng trong `dist/` vào repo đó, giữ `.nojekyll`, rồi push lên `main`. Khi phát hành Android, đồng bộ cả `release.json`.
 
 Repo có cấu hình cho Vercel và Netlify. Import repository trên dịch vụ bạn chọn, giữ thư mục gốc của repo, dùng lệnh build `npm run build` và thư mục xuất bản `dist`. Website không cần biến môi trường hoặc database.
 
