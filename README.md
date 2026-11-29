@@ -1,5 +1,9 @@
 # FoodRescue Web
 
+Trang giới thiệu: [FoodRescue](https://foodrescue.calmopossum32.chatgpt.site/). Liên kết tới mục Android: [Ứng dụng FoodRescue](https://foodrescue.calmopossum32.chatgpt.site/#tai-ung-dung).
+
+Khi chuyển sang tên miền riêng, cập nhật các URL tuyệt đối trong `dist/index.html` (canonical, og:url, og:image) và hai liên kết trên.
+
 Website giới thiệu FoodRescue bằng tiếng Việt, dùng HTML, CSS và JavaScript. Trang dùng ảnh chụp ứng dụng thật và ảnh sinh viên đã ghép giao diện FoodRescue lên ba điện thoại. APK hiện chưa phát hành; nút tải hiển thị đúng trạng thái “Sắp ra mắt”.
 
 ## Chạy trên máy
