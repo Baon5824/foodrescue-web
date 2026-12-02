@@ -97,24 +97,18 @@ async function loadRelease() {
     if (!release.available || !release.apkUrl || !release.version) return;
     const url = new URL(release.apkUrl, location.href);
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.origin === location.origin)) return;
-    const oldButton = $('#download-button');
-    const link = document.createElement('a');
-    link.className = oldButton.className;
-    link.id = oldButton.id;
+    const link = $('#download-button');
     link.href = url.href;
     link.rel = 'noopener';
-    link.innerHTML = '<svg class="icon"><use href="#i-android"/></svg><span>Tải APK cho Android</span>';
+    $('#download-label').textContent = 'Tải APK cho Android';
     if (url.origin === location.origin) link.download = `FoodRescue-${release.version}.apk`;
-    oldButton.replaceWith(link);
-    $('#release-status').textContent = `FoodRescue ${release.version} đã sẵn sàng`;
-    $('#release-meta').textContent = [`Phiên bản ${release.version}`, release.size, release.minAndroid ? `Android ${release.minAndroid} trở lên` : null].filter(Boolean).join(' · ');
-    $('#install-dialog .dialog-note').textContent = 'Tên tùy chọn cài đặt có thể khác nhau theo thiết bị. Không bỏ qua cảnh báo bảo mật của hệ thống.';
-    const availableFaq = $$('.faq details')[3];
-    $('p', availableFaq).textContent = `FoodRescue ${release.version} đã sẵn sàng. Mở mục “Tải ứng dụng” trên điện thoại Android để tải bản APK chính thức.`;
+    const edition = release.channel === 'debug' ? 'Bản thử nghiệm' : 'Bản phát hành';
+    $('#release-status').textContent = `FoodRescue ${release.version} · ${edition}`;
+    $('#release-meta').textContent = [release.size, release.minAndroid ? `Android ${release.minAndroid} trở lên` : null].filter(Boolean).join(' · ');
     if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
       $('#platform-note').textContent = 'Bạn đang dùng thiết bị iOS. APK chỉ cài được trên Android; hãy mở trang này bằng điện thoại Android.';
     }
-  } catch { /* Keep the truthful coming-soon state when release metadata cannot load. */ }
+  } catch { /* The static link still opens the list of downloadable versions. */ }
 }
 loadRelease();
 $('#year').textContent = new Date().getFullYear();

@@ -4,7 +4,7 @@ Trang giới thiệu: [FoodRescue](https://baon5824.github.io/foodrescue/). Liê
 
 Khi chuyển sang tên miền riêng, cập nhật các URL tuyệt đối trong `dist/index.html` (canonical, og:url, og:image) và hai liên kết trên.
 
-Website giới thiệu FoodRescue bằng tiếng Việt, dùng HTML, CSS và JavaScript. Trang dùng ảnh chụp ứng dụng thật và ảnh sinh viên đã ghép giao diện FoodRescue lên ba điện thoại. APK hiện chưa phát hành; nút tải hiển thị đúng trạng thái “Sắp ra mắt”.
+Website giới thiệu FoodRescue bằng tiếng Việt, dùng HTML, CSS và JavaScript. Trang dùng ảnh chụp ứng dụng thật và ảnh sinh viên đã ghép giao diện FoodRescue lên ba điện thoại. Thông tin APK và loại bản dựng được khai báo trong `dist/release.json`.
 
 ## Chạy trên máy
 
@@ -33,7 +33,7 @@ Có thể triển khai bằng dịch vụ lưu trữ tĩnh khác bằng cách xu
 3. Cập nhật `dist/release.json`: đặt `available` thành `true`, điền `version`, `apkUrl`, `size` và `minAndroid` theo đúng bản phát hành. Các trường `publishedAt` và `sha256` dành cho ghi nhận bản phát hành.
 4. Chạy `npm run check`, push và deploy lại.
 
-Khi metadata hợp lệ, website thay nút “APK sắp ra mắt” bằng “Tải APK cho Android”, hiển thị phiên bản và cập nhật câu trả lời liên quan trong FAQ. Nếu metadata thiếu hoặc không tải được, trang giữ trạng thái chưa phát hành. Không đưa khóa ký, mật khẩu hoặc cấu hình môi trường bí mật vào repo.
+Khi metadata hợp lệ, nút “Tải APK cho Android” dẫn tới tệp đã khai báo. Đặt `channel` thành `debug` cho bản thử nghiệm. Nếu metadata chưa có hoặc không tải được, liên kết mặc định mở danh sách phiên bản trên GitHub Releases. Không đưa khóa ký, mật khẩu hoặc cấu hình môi trường bí mật vào repo.
 
 APK được loại khỏi Git bằng `.gitignore`. Nếu muốn phục vụ APK cùng website, đặt trong `dist/downloads/` và chủ động điều chỉnh quy tắc ignore, giới hạn file của hosting và quy trình upload. URL trong metadata dùng dạng `./downloads/foodrescue.apk`.
 
