@@ -2,9 +2,9 @@
   "available": true,
   "version": "1.0",
   "channel": "debug",
-  "apkUrl": "https://github.com/Baon5824/foodrescue-web/releases/download/android-v1.0-debug/food-rescue.apk",
-  "size": "73,8 MB",
+  "apkUrl": "https://github.com/Baon5824/foodrescue-web/releases/download/android-v1.0-debug-20261207/app-debug.apk",
+  "size": "72,9 MB",
   "minAndroid": "7.0",
-  "publishedAt": "2026-12-02T12:28:08Z",
-  "sha256": "dd22ac8e582e8ca5ba9545094cba0ae408a201ddde260e5277b74bd582a0dfaa"
+  "publishedAt": "2026-12-07T08:02:17Z",
+  "sha256": "32c49a0f9a216221bf0bda59644bb7d65c4912723d968c45b67618ebc5a9e5c4"
 }
